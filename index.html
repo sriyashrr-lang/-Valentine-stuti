@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Stuti 💖</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 2.5rem;
+      margin-top: 30px;
+    }
+
+    img {
+      width: 200px;
+      margin-top: 20px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 12px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #fff;
+      color: #ff4d6d;
+      position: absolute;
+    }
+
+    #message {
+      color: white;
+      font-size: 1.3rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Stuti 💕<br>Will you be my Valentine? 🥺💖</h1>
+
+  <img src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif" alt="Teddy Bear">
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="yesClicked()">YES 💘</button>
+    <button id="noBtn" onclick="noClicked()">NO 💔</button>
+  </div>
+
+  <p id="message"></p>
+
+  <script>
+    let messages = [
+      "You’re breaking my heart 💔",
+      "Think again… my teddy is crying 🧸🥺",
+      "That NO button seems dangerous 😭",
+      "Are you REALLY sure? 😢",
+      "Stuti pls… Valentine’s without you makes no sense 💖",
+      "Error 404: NO not found 😌"
+    ];
+
+    let count = 0;
+
+    function noClicked() {
+      let msg = document.getElementById("message");
+      msg.innerText = messages[count % messages.length];
+      count++;
+
+      let noBtn = document.getElementById("noBtn");
+      let x = Math.random() * (window.innerWidth - 100);
+      let y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1>YAYYYY 😭💖</h1>
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+        <h2>You just made me the happiest person alive 💕</h2>
+        <h3>Happy Valentine’s Day, Stuti 🌹</h3>
+      `;
+    }
+  </script>
+
+</body>
+</html>
